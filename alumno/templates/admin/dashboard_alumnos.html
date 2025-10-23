@@ -1,0 +1,37 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+<h1>Dashboard de Alumnos</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Alumno</th>
+            <th>Cantidad de Sanciones</th>
+            <th>Detalles</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% with conteo_sanciones|default:"" as sanciones_dict %}
+        {% for alumno in alumnos %}
+        <tr>
+            <td>{{ alumno.Nombre }} {{ alumno.Apellido }}</td>
+            <td>{{ sanciones_dict }}</td>
+            <td>
+                {% if sanciones_dict %}
+                <ul>
+                    {% for sancion in sanciones_dict %}
+                    <li>{{ sancion.TipoSancion.Nombre }} - {{ sancion.FechaSancion|date:"d/m/Y" }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                Sin sanciones
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        {% endwith %}
+    </tbody>
+</table>
+{% endblock %}
